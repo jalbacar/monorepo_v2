@@ -1,0 +1,21 @@
+{
+  "name": "microfrontend-workspace",
+  "version": "1.0.0",
+  "description": "Micro-frontend project with Module Federation",
+  "scripts": {
+    "build:shared": "cd shared-lib && npm run build",
+    "build:login": "cd login-app && npm run build",
+    "build:dashboard": "cd dashboard-app && npm run build",
+    "build:all": "npm run build:shared && npm run build:login && npm run build:dashboard",
+    "start:shared": "cd shared-lib && npm start",
+    "start:login": "cd login-app && npm start",
+    "start:dashboard": "cd dashboard-app && npm start",
+    "dev": "concurrently \"npm run start:login\" \"npm run start:dashboard\"",
+    "install:all": "npm install && cd shared-lib && npm install && npm run build && cd .. && cd login-app && npm install && cd .. && cd dashboard-app && npm install && cd ..",
+    "setup": "npm run install:all",
+    "setup:win": "npm install & cd shared-lib & npm install & npm run build & cd .. & cd login-app & npm install & cd .. & cd dashboard-app & npm install & cd .."
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
